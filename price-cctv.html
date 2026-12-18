@@ -680,6 +680,15 @@
             }, 3500);
         }
 
+        // 取得當天日期字串（格式：YYYY/MM/DD）
+        function getTodayDateString() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            return `${year}/${month}/${day}`;
+        }
+
         // 相容 iframe 與各種手機瀏覽器的複製文字函式
         function copyTextToClipboard(text) {
             if (navigator.clipboard && window.isSecureContext) {
@@ -745,9 +754,11 @@
             const totalPrice = hostPrice + cameraCost + hddPrice;
             document.getElementById("custom-price").textContent = "NT$" + totalPrice.toLocaleString();
 
-            // 組合 LINE 需求單文字
+            // 取得當天日期並組合 LINE 需求單文字
+            const today = getTodayDateString();
             const textForLine =
-                "【正禾資訊 ｜ 監控自選需求單】\n" +
+                "【正禾資訊 ｜ 監視器方案試算單】\n" +
+                "日期：" + today + "\n" +
                 "───────────────\n" +
                 "錄影主機：" + channels + "路高規監控主機\n" +
                 "鏡頭數量：" + cameras + " 支（500萬智慧雙光款）\n" +
