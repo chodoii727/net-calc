@@ -2,18 +2,25 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
-    <title>正禾資訊 | 監控套餐配備對比與自選估價</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正禾資訊 | 監控套餐價格與自選估價</title>
     <style>
-        /* 全局現代化質感美學 */
+        /* 全局色彩與質感變數 */
         :root {
             --zh-orange: #f27a2b;       /* 正禾品牌橘 */
-            --zh-dark: #111111;         /* 高質感深色 */
-            --zh-bg: #f4f6f8;           /* 寬闊背景色 */
+            --zh-orange-hover: #d9661f;
+            --zh-orange-soft: #fff5ed;  /* 淡橘底色 */
+            --zh-dark: #111827;         /* 高質感深黑 */
+            --zh-bg: #f3f4f6;           /* 清爽背景灰 */
             --zh-card-bg: #ffffff;
-            --zh-border: #d1d5db;       /* 俐落邊框線 */
-            --zh-text-muted: #545454;
-            --zh-highlight-bg: #fffbf7; /* 自選欄專用淡淡黃橘底 */
+            --zh-border: #e5e7eb;       /* 俐落邊框線 */
+            --zh-text-muted: #6b7280;
+            --zh-green: #059669;        /* 狀態與天數綠 */
+            --zh-line: #06C167;         /* LINE 品牌綠 */
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
@@ -21,27 +28,26 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            color: var(--zh-dark);
+            line-height: 1.5;
             overflow-x: hidden;
         }
 
         .page-content {
-            max-width: 1300px;
-            margin: 30px auto;
-            padding: 0 15px;
-            box-sizing: border-box;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 30px 16px 60px;
         }
 
+        /* 頁首標題區 */
         .specs-header {
-            text-align: left;
-            margin-bottom: 25px;
             border-left: 5px solid var(--zh-orange);
-            padding-left: 15px;
+            padding-left: 16px;
+            margin-bottom: 28px;
         }
 
         .specs-page-title {
-            color: var(--zh-dark);
-            margin: 0 0 4px 0;
+            margin: 0 0 6px 0;
             font-size: 28px;
             font-weight: 800;
             letter-spacing: -0.5px;
@@ -52,207 +58,375 @@
             font-size: 15px;
             margin: 0;
             font-weight: 500;
+        }
+
+        /* 區塊標題 */
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 32px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--zh-orange);
+        }
+
+        /* 第一區：精簡套餐比較卡片 */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .plan-card {
+            background-color: var(--zh-card-bg);
+            border: 2px solid var(--zh-border);
+            border-radius: 14px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .plan-card:hover {
+            border-color: var(--zh-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(242, 122, 43, 0.1);
+        }
+
+        .plan-card.active {
+            border-color: var(--zh-orange);
+            background-color: var(--zh-orange-soft);
+        }
+
+        .plan-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .plan-target {
+            font-size: 12px;
+            color: var(--zh-text-muted);
+            margin-top: 2px;
+        }
+
+        .plan-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--zh-orange);
+            background-color: #ffffff;
+            border: 1px solid var(--zh-orange);
+            padding: 2px 8px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+
+        .plan-specs-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .plan-specs-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--zh-border);
+        }
+
+        .plan-specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-specs-list strong {
+            color: var(--zh-dark);
+        }
+
+        .plan-card-price {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--zh-dark);
+            padding-top: 10px;
+            border-top: 1px solid var(--zh-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .plan-card.active .plan-card-price {
+            color: var(--zh-orange);
+        }
+
+        .plan-card-hint {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--zh-text-muted);
+        }
+
+        /* 第二區：互動式自選估價機 */
+        .calc-panel {
+            background-color: var(--zh-card-bg);
+            border: 2px solid var(--zh-orange);
+            border-radius: 16px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 28px;
+            box-shadow: 0 10px 25px rgba(242, 122, 43, 0.08);
+        }
+
+        .calc-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--zh-dark);
+        }
+
+        .control-select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background-color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--zh-dark);
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .control-select:focus {
+            outline: none;
+            border-color: var(--zh-orange);
+            box-shadow: 0 0 0 3px rgba(242, 122, 43, 0.18);
+        }
+
+        /* 右側即時報價摘要 */
+        .calc-summary {
+            background-color: #f9fafb;
+            border: 1px solid var(--zh-border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--zh-border);
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: var(--zh-text-muted);
+            font-weight: 600;
+        }
+
+        .summary-val {
+            font-weight: 800;
+            color: var(--zh-dark);
+        }
+
+        .summary-val.highlight-green {
+            color: var(--zh-green);
+        }
+
+        .total-box {
+            margin: 16px 0 18px;
+            padding: 14px;
+            background-color: var(--zh-orange-soft);
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(242, 122, 43, 0.25);
+        }
+
+        .total-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #9a3412;
+            margin-bottom: 2px;
+        }
+
+        .total-price {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--zh-orange);
+            letter-spacing: -0.5px;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-line {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--zh-line);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 13px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-line:hover {
+            background-color: #05a95a;
+            transform: translateY(-1px);
+        }
+
+        .btn-calc {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--zh-dark);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 11px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-calc:hover {
+            opacity: 0.9;
+        }
+
+        /* 第三區：全方案共用標準配備網格 */
+        .common-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .common-card {
+            background-color: var(--zh-card-bg);
+            border: 1px solid var(--zh-border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .common-card-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--zh-orange);
+            margin: 0 0 6px 0;
+        }
+
+        .common-card-desc {
+            font-size: 13.5px;
+            color: #374151;
+            margin: 0;
             line-height: 1.5;
         }
 
-        /* 緊湊型 Excel 規格表包裝區 */
-        .specs-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border: 1px solid var(--zh-border);
-            border-radius: 12px; 
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            background-color: var(--zh-card-bg);
-            margin-bottom: 20px;
+        /* 備註文字 */
+        .page-note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--zh-text-muted);
+            background-color: #e5e7eb;
+            padding: 12px 16px;
+            border-radius: 10px;
+            line-height: 1.6;
         }
 
-        .specs-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            min-width: 980px;
-        }
-
-        .specs-table th, .specs-table td {
-            padding: 10px 12px;        /* 緊湊 Excel 內距 */
-            font-size: 14px;
-            border: 1px solid var(--zh-border);
-            text-align: center;
-            box-sizing: border-box;
-            color: var(--zh-dark);
-            line-height: 1.4;
-            letter-spacing: 0.2px;
-        }
-
-        /* 欄位寬度比例精密控制 */
-        .specs-table th:nth-child(1), .specs-table td:nth-child(1) { width: 120px; text-align: left; }
-        .specs-table th:nth-child(2), .specs-table td:nth-child(2) { width: 200px; }
-        .specs-table th:nth-child(3), .specs-table td:nth-child(3) { width: 200px; }
-        .specs-table th:nth-child(4), .specs-table td:nth-child(4) { width: 200px; }
-        .specs-table th:nth-child(5), .specs-table td:nth-child(5) { width: 260px; }
-
-        .plan-th { 
-            background-color: #ebedf0; 
-            color: var(--zh-dark); 
-            font-weight: 800; 
-            font-size: 16px; 
-        }
-        .plan-desc { 
-            font-size: 11px; 
-            color: var(--zh-text-muted); 
-            font-weight: 500; 
-            display: block; 
-            margin-top: 4px; 
-        }
-
-        .custom-plan-th {
-            background-color: #fef3e6;
-            color: var(--zh-orange);
-            font-weight: 800;
-            font-size: 17px;
-            border-bottom: 3px solid var(--zh-orange) !important;
-        }
-        .custom-td {
-            background-color: var(--zh-highlight-bg);
-            font-weight: 700;
-        }
-
-        .section-divider td {
-            font-weight: 800;
-            color: var(--zh-dark);
-            font-size: 13.5px;
-            padding: 8px 12px;
-            background-color: #e2e8f0; 
-            text-align: left;
-            letter-spacing: 0.5px;
-        }
-
-        .row-label { 
-            font-weight: 800; 
-            background-color: #f8fafc; 
-            color: var(--zh-dark); 
-        }
-
-        .specs-table td:not(.row-label):not(.merge-row) {
-            font-weight: 600;
-        }
-
-        .merge-row { 
-            background-color: var(--zh-card-bg); 
-            color: var(--zh-dark); 
-            font-weight: 600;
-        }
-
-        .table-select {
-            width: 100%;
-            padding: 6px 8px;
-            border: 1.5px solid var(--zh-orange);
-            border-radius: 6px;
-            background-color: #ffffff;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--zh-dark);
-            cursor: pointer;
-            box-sizing: border-box;
-        }
-        .table-select:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(242, 122, 43, 0.2);
-        }
-
-        .dynamic-days {
-            color: #059669;
-            font-size: 14px;
-            font-weight: 800;
-        }
-        .dynamic-price {
-            color: var(--zh-orange);
-            font-size: 20px;
-            font-weight: 900;
-            display: block;
-        }
-
-        .price-row td { 
-            padding: 15px 12px; 
-            background-color: #f8fafc; 
-        }
-        .price-td { 
-            font-size: 17px; 
-            font-weight: 800; 
-            color: var(--zh-dark); 
-        }
-
-        .action-row td { padding: 15px; background-color: var(--zh-card-bg); }
-
-        .table-cta-group {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .table-btn-line {
-            display: inline-block;
-            background-color: #06C167;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 10px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 10px rgba(6, 193, 103, 0.15);
-            cursor: pointer;
-        }
-        .table-btn-line:hover { background-color: #05a95a; transform: translateY(-1px); }
-
-        .table-btn-calc {
-            display: inline-block;
+        /* 內建複製成功提示視窗 */
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
             background-color: var(--zh-dark);
             color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 10px;
             font-size: 14px;
             font-weight: 700;
-            padding: 10px 24px;
-            border: 2px solid var(--zh-dark);
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.2s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            max-width: 92vw;
+            text-align: center;
         }
-        .table-btn-calc:hover { background-color: transparent; color: var(--zh-dark); transform: translateY(-1px); }
 
-        /* 行動裝置極致縮緊與防破版規則 */
-        @media (max-width: 768px) {
-            .page-content { margin: 15px auto; }
-            .specs-page-title { font-size: 22px; }
-            
-            /* 精密縮小手機版間距，讓規格表縮在一起 */
-            .specs-table th, .specs-table td { 
-                padding: 10px 8px; 
-                font-size: 13px; 
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 手機與平板自適應排版 */
+        @media (max-width: 860px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
             }
-            .plan-th { font-size: 14px; }
-            .plan-desc { font-size: 10px; }
-            
-            /* 關鍵修正：手機版將固定寬度解鎖並使其自適應收縮，縮在一起 */
-            .specs-table {
-                min-width: 100% !important;
-                table-layout: auto !important;
+            .calc-panel {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 20px;
             }
-            .specs-table th, .specs-table td {
-                width: auto !important;
+            .common-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-            
-            .table-cta-group {
-                flex-direction: column;
-                gap: 10px;
-                align-items: center;
+        }
+
+        @media (max-width: 520px) {
+            .page-content {
+                padding: 20px 12px 48px;
             }
-            .table-btn-line, .table-btn-calc {
-                width: 100%;
-                max-width: 280px;
-                text-align: center;
-                padding: 10px 0;
+            .specs-page-title {
+                font-size: 23px;
+            }
+            .common-grid {
+                grid-template-columns: 1fr;
+            }
+            .total-price {
+                font-size: 28px;
             }
         }
     </style>
@@ -262,157 +436,169 @@
     <zh-nav></zh-nav>
 
     <main class="page-content">
-        
+        <!-- 頁首標題 -->
         <header class="specs-header">
-            <h1 class="specs-page-title">監視器套餐價格</h1>
-            <p class="specs-page-subtitle">※ 專案皆可依實際需求增減。右側【自選專案】欄位支援即時搭配計算，歡迎動手試算！</p>
+            <h1 class="specs-page-title">監視器套餐價格與自選估價</h1>
+            <p class="specs-page-subtitle">點選下方熱門套餐可快速帶入，或直接於自選估價機調整數量與硬碟容量，即時試算完工總價。</p>
         </header>
 
-        <div class="specs-table-wrapper">
-            <table class="specs-table">
-                <thead>
-                    <tr>
-                        <th class="row-label">細項配備</th>
-                        <th class="plan-th">4路專案<br><span class="plan-desc">適合：居家住宅、小型店面</span></th>
-                        <th class="plan-th">8路專案<br><span class="plan-desc">適合：透天全棟、中型廠辦</span></th>
-                        <th class="plan-th">16路專案<br><span class="plan-desc">適合：社區大樓、大型規劃</span></th>
-                        <th class="custom-plan-th">✨ 您的自選專案<br><span class="plan-desc" style="color: #c25e14;">客製化規格，即時自動算</span></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="section-divider">
-                        <td colspan="5">主機規格</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">路數</td>
-                        <td>4路高規監控主機</td>
-                        <td>8路高規監控主機</td>
-                        <td>16路高規監控主機</td>
-                        <td class="custom-td">
-                            <select id="select-channels" class="table-select">
-                                <option value="4" selected>4路高規監控主機</option>
-                                <option value="8">8路高規監控主機</option>
-                                <option value="16">16路高規監控主機</option>
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">主機功能</td>
-                        <td colspan="4" class="merge-row">
-                            智慧快速搜索、跨線入侵手機推播、人形車輛精準識別、斷網自動備援錄影(ANR)、手機App遠端操作
-                        </td>
-                    </tr>
-                    <tr class="section-divider">
-                        <td colspan="5">鏡頭</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">鏡頭畫素</td>
-                        <td colspan="4" class="merge-row">500萬畫素 (標配大廠主流機型)</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">鏡頭焦距</td>
-                        <td colspan="4" class="merge-row">2.8mm(廣角) / 3.6mm(標準) / 6mm(中距離) 依現場環境工法選擇安裝</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">夜視</td>
-                        <td colspan="4" class="merge-row">智慧雙光全彩 (夜晚白光可依需求開啟或關閉)</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">錄音功能</td>
-                        <td colspan="4" class="merge-row">有聲 (現場環境音清晰收錄)</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">標配數量</td>
-                        <td>4 支</td>
-                        <td>8 支</td>
-                        <td>16 支</td>
-                        <td class="custom-td">
-                            <select id="select-cameras" class="table-select" onchange="calculateCustomProject()">
-                            </select>
-                        </td>
-                    </tr>
+        <!-- 第一區：精簡套餐差異卡片 -->
+        <h2 class="section-title">熱門標準套餐（點擊直接帶入下方試算）</h2>
+        <section class="plans-grid">
+            <div class="plan-card active" data-channels="4" data-cameras="4" data-hdd="2" onclick="applyPreset(this, 4, 4, 2)">
+                <div>
+                    <div class="plan-card-header">
+                        <div>
+                            <h3 class="plan-name">4路專案</h3>
+                            <div class="plan-target">適合：居家住宅、小型店面</div>
+                        </div>
+                        <span class="plan-badge">基本首選</span>
+                    </div>
+                    <ul class="plan-specs-list">
+                        <li><span>鏡頭數量</span><strong>4 支</strong></li>
+                        <li><span>監控硬碟</span><strong>2TB（約 22 天）</strong></li>
+                        <li><span>標配線長</span><strong>60 米</strong></li>
+                    </ul>
+                </div>
+                <div class="plan-card-price">
+                    <span class="plan-card-hint">標準完工價</span>
+                    <span>NT$27,500</span>
+                </div>
+            </div>
 
-                    <tr class="section-divider">
-                        <td colspan="5">儲存效能</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">硬碟規格</td>
-                        <td>2TB 監控專用硬碟</td>
-                        <td>4TB 監控專用硬碟</td>
-                        <td>8TB 監控專用硬碟</td>
-                        <td class="custom-td">
-                            <select id="select-hdd" class="table-select" onchange="calculateCustomProject()">
-                                <option value="2" selected>2TB 監控專用硬碟</option>
-                                <option value="4">4TB 監控專用硬碟</option>
-                                <option value="8">8TB 監控專用硬碟</option>
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">錄製天數</td>
-                        <td>預估錄製約 22 天</td>
-                        <td>預估錄製約 22 天</td>
-                        <td>預估錄製約 22 天</td>
-                        <td class="custom-td">
-                            <span id="custom-days" class="dynamic-days">計算中...</span>
-                        </td>
-                    </tr>
+            <div class="plan-card" data-channels="8" data-cameras="8" data-hdd="4" onclick="applyPreset(this, 8, 8, 4)">
+                <div>
+                    <div class="plan-card-header">
+                        <div>
+                            <h3 class="plan-name">8路專案</h3>
+                            <div class="plan-target">適合：透天全棟、中型廠辦</div>
+                        </div>
+                        <span class="plan-badge">透天推薦</span>
+                    </div>
+                    <ul class="plan-specs-list">
+                        <li><span>鏡頭數量</span><strong>8 支</strong></li>
+                        <li><span>監控硬碟</span><strong>4TB（約 22 天）</strong></li>
+                        <li><span>標配線長</span><strong>120 米</strong></li>
+                    </ul>
+                </div>
+                <div class="plan-card-price">
+                    <span class="plan-card-hint">標準完工價</span>
+                    <span>NT$47,000</span>
+                </div>
+            </div>
 
-                    <tr class="section-divider">
-                        <td colspan="5">佈線與施工標準</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">標配線長</td>
-                        <td>60 米</td>
-                        <td>120 米</td>
-                        <td>240 米</td>
-                        <td class="custom-td" id="custom-wire-desc">
-                            60 米
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">線材等級</td>
-                        <td colspan="4" class="merge-row">大同原廠網路線 / 越祥光電純銅網路複合線 </td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">佈線工法</td>
-                        <td colspan="4" class="merge-row">管線橫平豎直，依環境選擇線夾或壓條固定保護</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">接頭防護</td>
-                        <td colspan="4" class="merge-row">手工銲錫 / 標配防水盒防護</td>
-                    </tr>
-                    <tr>
-                        <td class="row-label">硬體保固</td>
-                        <td colspan="4" class="merge-row">全機 2 年保固</td>
-                    </tr>
+            <div class="plan-card" data-channels="16" data-cameras="16" data-hdd="8" onclick="applyPreset(this, 16, 16, 8)">
+                <div>
+                    <div class="plan-card-header">
+                        <div>
+                            <h3 class="plan-name">16路專案</h3>
+                            <div class="plan-target">適合：社區大樓、大型規劃</div>
+                        </div>
+                        <span class="plan-badge">大型案場</span>
+                    </div>
+                    <ul class="plan-specs-list">
+                        <li><span>鏡頭數量</span><strong>16 支</strong></li>
+                        <li><span>監控硬碟</span><strong>8TB（約 22 天）</strong></li>
+                        <li><span>標配線長</span><strong>240 米</strong></li>
+                    </ul>
+                </div>
+                <div class="plan-card-price">
+                    <span class="plan-card-hint">標準完工價</span>
+                    <span>NT$93,500</span>
+                </div>
+            </div>
+        </section>
 
-                    <tr class="section-divider">
-                        <td colspan="5">完工定價</td>
-                    </tr>
-                    <tr class="price-row">
-                        <td class="row-label">標準完工價</td>
-                        <td class="price-td">NT$27,500</td>
-                        <td class="price-td">NT$47,000</td>
-                        <td class="price-td">NT$93,500</td>
-                        <td class="custom-td">
-                            <span id="custom-price" class="dynamic-price">NT$0</span>
-                        </td>
-                    </tr>
-                    
-                    <tr class="action-row">
-                        <td class="row-label">線上預約</td>
-                        <td colspan="4" class="merge-row">
-                            <div class="table-cta-group">
-                                <a href="#" class="table-btn-line" id="btn-line-cta">加LINE傳送自選方案</a>
-                                <a href="calc-cctv.html" class="table-btn-calc">進階估價計算機➔(可加車牌機、算超額線路)</a>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+        <!-- 第二區：獨立自選估價機 -->
+        <h2 class="section-title">客製化自選估價機</h2>
+        <section class="calc-panel" id="custom-calculator">
+            <!-- 左側選單操作 -->
+            <div class="calc-controls">
+                <div class="control-group">
+                    <label for="select-channels">1. 選擇錄影主機路數</label>
+                    <select id="select-channels" class="control-select">
+                        <option value="4" selected>4路高規監控主機</option>
+                        <option value="8">8路高規監控主機</option>
+                        <option value="16">16路高規監控主機</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="select-cameras">2. 選擇監視器數量（依主機上限自動調整）</label>
+                    <select id="select-cameras" class="control-select" onchange="onCustomChange()"></select>
+                </div>
+
+                <div class="control-group">
+                    <label for="select-hdd">3. 選擇監控專用硬碟容量</label>
+                    <select id="select-hdd" class="control-select" onchange="onCustomChange()">
+                        <option value="2" selected>2TB 監控專用硬碟</option>
+                        <option value="4">4TB 監控專用硬碟</option>
+                        <option value="8">8TB 監控專用硬碟</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 右側結果摘要與行動按鈕 -->
+            <div class="calc-summary">
+                <div>
+                    <div class="summary-row">
+                        <span class="summary-label">預估錄製天數</span>
+                        <span id="custom-days" class="summary-val highlight-green">計算中...</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">標配內含線長</span>
+                        <span id="custom-wire-desc" class="summary-val">60 米</span>
+                    </div>
+                </div>
+
+                <div class="total-box">
+                    <div class="total-label">系統預估完工總價</div>
+                    <div id="custom-price" class="total-price">NT$0</div>
+                </div>
+
+                <div class="cta-group">
+                    <button type="button" class="btn-line" id="btn-line-cta">複製自選單並開啟 LINE 諮詢</button>
+                    <a href="calc-cctv.html" class="btn-calc">進階估價計算機（可加車牌機、算超額線路）➔</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三區：所有方案共用之標準配備與工法（只寫一次不重複） -->
+        <h2 class="section-title">全專案共用標準配備與施工規範</h2>
+        <section class="common-grid">
+            <div class="common-card">
+                <h3 class="common-card-title">高畫質與夜視收音</h3>
+                <p class="common-card-desc">500萬畫素大廠主流機型、智慧雙光全彩夜視（白光可依需求開關）、內建有聲清晰錄音。</p>
+            </div>
+            <div class="common-card">
+                <h3 class="common-card-title">鏡頭焦距依環境選配</h3>
+                <p class="common-card-desc">提供 2.8mm（廣角）/ 3.6mm（標準）/ 6mm（中距離），依現場施工角度與環境選擇安裝。</p>
+            </div>
+            <div class="common-card">
+                <h3 class="common-card-title">智慧主機核心功能</h3>
+                <p class="common-card-desc">智慧快速搜索、跨線入侵手機推播、人形車輛識別、斷網自動備援錄影（ANR）、手機 App 遠端觀看。</p>
+            </div>
+            <div class="common-card">
+                <h3 class="common-card-title">嚴選純銅線材</h3>
+                <p class="common-card-desc">一律採用大同原廠網路線 / 越祥光電純銅網路複合線，每支鏡頭標配 15 米。</p>
+            </div>
+            <div class="common-card">
+                <h3 class="common-card-title">佈線與防水工法</h3>
+                <p class="common-card-desc">管線橫平豎直，依環境以線夾或壓條固定保護；訊號接點採手工銲錫，標配防水盒防護。</p>
+            </div>
+            <div class="common-card">
+                <h3 class="common-card-title">完整售後保固</h3>
+                <p class="common-card-desc">享全機設備 2 年保固服務，在地施工維修有保障。</p>
+            </div>
+        </section>
+
+        <div class="page-note">
+            備註：戶外採防曬專用線材固定，如需全程走 PVC 硬管等特殊裝修工法，費用另計。本公司施工與售後保固服務範圍為【彰化、台中、南投、雲林】地區。
         </div>
     </main>
+
+    <!-- 內建提示訊息框 -->
+    <div id="toast-msg" class="toast-msg"></div>
 
     <zh-footer></zh-footer>
 
@@ -420,116 +606,174 @@
     <script src="footer.js"></script>
 
     <script>
+        // 頁面載入完成後初始化預設值：4路主機、4支鏡頭、2TB硬碟
         document.addEventListener("DOMContentLoaded", function() {
-            populateCameraSelect(4); // 預設初始最大可選為 4路主機的上限
-            
-            // 強制設定鏡頭預設選中 4支
-            const cameraSelect = document.getElementById("select-cameras");
-            cameraSelect.value = 4;
-            
+            populateCameraSelect(4, 4);
             calculateCustomProject();
         });
 
-        // 根據主機路數動態生成鏡頭選項（防呆機制）
-        function populateCameraSelect(maxChannels) {
+        // 監聽主機路數變更，動態更新鏡頭數量上限
+        document.getElementById("select-channels").addEventListener("change", function() {
+            const channels = parseInt(this.value, 10);
+            const currentCameras = parseInt(document.getElementById("select-cameras").value, 10) || 4;
+            populateCameraSelect(channels, currentCameras);
+            onCustomChange();
+        });
+
+        // 根據主機路數生成鏡頭數量下拉選單（防呆機制）
+        function populateCameraSelect(maxChannels, preferredValue) {
             const cameraSelect = document.getElementById("select-cameras");
-            const currentValue = parseInt(cameraSelect.value) || 4;
-            
+            const targetValue = Math.min(preferredValue || 4, maxChannels);
+
             cameraSelect.innerHTML = "";
             for (let i = 1; i <= maxChannels; i++) {
                 const opt = document.createElement("option");
                 opt.value = i;
-                opt.textContent = `${i} 支監視器`;
-                if (i === currentValue || (currentValue > maxChannels && i === maxChannels)) {
+                opt.textContent = i + " 支監視器";
+                if (i === targetValue) {
                     opt.selected = true;
                 }
                 cameraSelect.appendChild(opt);
             }
         }
 
-        // 監聽主機路數變更
-        const channelSelect = document.getElementById("select-channels");
-        channelSelect.addEventListener("change", function() {
-            const channels = parseInt(this.value);
-            populateCameraSelect(channels);
+        // 點擊上方熱門套餐卡片，自動帶入參數至自選估價機
+        function applyPreset(cardEl, channels, cameras, hdd) {
+            document.getElementById("select-channels").value = channels;
+            populateCameraSelect(channels, cameras);
+            document.getElementById("select-hdd").value = hdd;
+
+            updateActiveCardHighlight(channels, cameras, hdd);
             calculateCustomProject();
-        });
+        }
 
-        // 核心計算引擎
+        // 手動變更下拉選單時同步更新卡片高亮狀態
+        function onCustomChange() {
+            const channels = parseInt(document.getElementById("select-channels").value, 10);
+            const cameras = parseInt(document.getElementById("select-cameras").value, 10);
+            const hdd = parseInt(document.getElementById("select-hdd").value, 10);
+
+            updateActiveCardHighlight(channels, cameras, hdd);
+            calculateCustomProject();
+        }
+
+        // 若自選規格剛好符合某個套餐，自動亮起對應卡片
+        function updateActiveCardHighlight(channels, cameras, hdd) {
+            const cards = document.querySelectorAll(".plan-card");
+            cards.forEach(function(card) {
+                const match =
+                    parseInt(card.dataset.channels, 10) === channels &&
+                    parseInt(card.dataset.cameras, 10) === cameras &&
+                    parseInt(card.dataset.hdd, 10) === hdd;
+                card.classList.toggle("active", match);
+            });
+        }
+
+        // 顯示內建提示訊息框
+        function showToast(message) {
+            const toast = document.getElementById("toast-msg");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toast.hideTimer);
+            toast.hideTimer = setTimeout(function() {
+                toast.classList.remove("show");
+            }, 3500);
+        }
+
+        // 相容 iframe 與各種手機瀏覽器的複製文字函式
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise(function(resolve, reject) {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                try {
+                    const ok = document.execCommand("copy");
+                    document.body.removeChild(textarea);
+                    if (ok) resolve();
+                    else reject(new Error("複製失敗"));
+                } catch (err) {
+                    document.body.removeChild(textarea);
+                    reject(err);
+                }
+            });
+        }
+
+        // 核心計算引擎：估算天數、線長、完工總價與 LINE 需求單
         function calculateCustomProject() {
-            const channels = parseInt(document.getElementById("select-channels").value);
-            const cameras = parseInt(document.getElementById("select-cameras").value) || 4;
-            const hdd = parseInt(document.getElementById("select-hdd").value);
+            const channels = parseInt(document.getElementById("select-channels").value, 10);
+            const cameras = parseInt(document.getElementById("select-cameras").value, 10) || 4;
+            const hdd = parseInt(document.getElementById("select-hdd").value, 10);
 
-            // 標配線長描述更新（維持每支鏡頭 15 米標配）
+            // 標配線長：每支鏡頭 15 米
             const freeMeters = cameras * 15;
-            document.getElementById("custom-wire-desc").textContent = `${freeMeters} 米 (每支標配15米)`;
+            document.getElementById("custom-wire-desc").textContent = freeMeters + " 米（每支標配15米）";
 
-            // 載入老闆專屬的「儲存天數計算公式」
+            // 預估錄製天數公式
             let estimatedDays = 0;
             if (cameras > 0 && hdd > 0) {
-                let totalCapacityGB = hdd * 1000;      // 老闆公式：hddSize * 1000
-                let totalGbPerDay = cameras * 22;      // 老闆公式：camTotalQty * 22
+                const totalCapacityGB = hdd * 1000;
+                const totalGbPerDay = cameras * 22;
                 estimatedDays = Math.floor(totalCapacityGB / totalGbPerDay);
-                document.getElementById("custom-days").textContent = `預估錄製約 ${estimatedDays} 天`;
+                document.getElementById("custom-days").textContent = "約 " + estimatedDays + " 天";
             } else {
-                document.getElementById("custom-days").textContent = `請選擇規格`;
+                document.getElementById("custom-days").textContent = "請選擇規格";
             }
 
-            // 載入老闆最新調整的「完工價格數據」
-            let hostPrice = 0;   // 主機費
-            let cameraCost = 0;  // 鏡頭與拉線基本費
-            let hddPrice = 0;    // 硬碟升級費
+            // 主機費用對照
+            let hostPrice = 0;
+            if (channels === 4) hostPrice = 6000;
+            else if (channels === 8) hostPrice = 8000;
+            else if (channels === 16) hostPrice = 14500;
 
-            // 主機功能價格對照
-            if (channels === 4) {
-                hostPrice = 6000;
-            } else if (channels === 8) {
-                hostPrice = 8000;
-            } else if (channels === 16) {
-                hostPrice = 14500;
-            }
+            // 鏡頭與拉線基本費：單支 4,000 元
+            const cameraCost = cameras * 4000;
 
-            // 鏡頭單支費用變更為 4,000 元
-            cameraCost = cameras * 4000; 
-
-            // 硬碟費價格對照
+            // 硬碟費用對照
+            let hddPrice = 0;
             if (hdd === 2) hddPrice = 5500;
             else if (hdd === 4) hddPrice = 7000;
             else if (hdd === 8) hddPrice = 15000;
 
-            // 總完工價計算
+            // 總完工價
             const totalPrice = hostPrice + cameraCost + hddPrice;
+            document.getElementById("custom-price").textContent = "NT$" + totalPrice.toLocaleString();
 
-            // 即時呈現至網頁 Excel 自選欄位
-            document.getElementById("custom-price").textContent = `NT$${totalPrice.toLocaleString()}`;
+            // 組合 LINE 需求單文字
+            const textForLine =
+                "【正禾資訊 ｜ 監控自選需求單】\n" +
+                "───────────────\n" +
+                "錄影主機：" + channels + "路高規監控主機\n" +
+                "鏡頭數量：" + cameras + " 支（500萬智慧雙光款）\n" +
+                "儲存硬碟：" + hdd + "TB 監控專用硬碟（預估錄 " + estimatedDays + " 天）\n" +
+                "預估線長：" + freeMeters + " 米（每支標配15米）\n" +
+                "系統預估總價：NT$ " + totalPrice.toLocaleString() + " 元\n" +
+                "───────────────\n" +
+                "備註：施工一律內含防水防曬、壓條等基礎工法保護，全機設備線路享完整 2 年保固。";
 
-            // 接通 LINE 按鈕的「自動複製 + 跳轉官方 LINE 聊天室」雙軌連動電路
-            let textForLine = `【正禾資訊 ｜ 監控自選需求單】\n` +
-                              `───────────────\n` +
-                              ` 錄影主機：${channels}路高規監控主機\n` +
-                              ` 鏡頭數量：${cameras} 支（500萬智慧雙光款）\n` +
-                              ` 儲存硬碟：${hdd}TB 監控專用硬碟（預估錄 ${estimatedDays} 天）\n` +
-                              ` 預估線長：${freeMeters} 米 (每支標配15米)\n` +
-                              ` 系統預估總價：NT$ ${totalPrice.toLocaleString()} 元\n` +
-                              `───────────────\n` +
-                              `💡 備註：施工一律內含防水防曬、壓條等基礎工法保護，全機設備線路享完整 2 年保固。`;
-
+            // 綁定 LINE 諮詢按鈕事件
             const lineCta = document.getElementById("btn-line-cta");
-            
-            lineCta.onclick = function(e) {
-                e.preventDefault(); // 阻止原生的空白錨點跳轉
-
-                // 執行剪貼簿自動複製
-                navigator.clipboard.writeText(textForLine).then(() => {
-                    alert("📋 您的自選配備與估價已自動複製！\n開啟 LINE 後直接「貼上」即可傳送給正禾資訊。");
-                    // 點選彈出視窗的確認後，自動開啟正禾官方 LINE 聊天室
-                    window.open("https://line.me/ti/p/~gooa168", "_blank");
-                }).catch(err => {
-                    // 備援機制：如果少數極舊手機不支援剪貼簿，改用網址參數直接帶入文字
-                    console.error("複製失敗，啟動備援方案", err);
-                    const backupMessage = encodeURIComponent(`老闆你好，我在官網試算了自選方案：\n- 主機：${channels}路\n- 鏡頭：${cameras}支\n- 硬碟：${hdd}TB (${estimatedDays}天)\n- 總價：NT$${totalPrice.toLocaleString()}`);
-                    window.open(`https://line.me/R/msg/text/?${backupMessage}`, "_blank");
+            lineCta.onclick = function() {
+                copyTextToClipboard(textForLine).then(function() {
+                    showToast("需求單已複製！開啟 LINE 後直接貼上即可傳送");
+                    setTimeout(function() {
+                        window.open("https://line.me/ti/p/~gooa168", "_blank");
+                    }, 600);
+                }).catch(function() {
+                    const backupMessage = encodeURIComponent(
+                        "老闆你好，我在官網試算了自選方案：\n" +
+                        "- 主機：" + channels + "路\n" +
+                        "- 鏡頭：" + cameras + "支\n" +
+                        "- 硬碟：" + hdd + "TB（" + estimatedDays + "天）\n" +
+                        "- 總價：NT$" + totalPrice.toLocaleString()
+                    );
+                    window.open("https://line.me/R/msg/text/?" + backupMessage, "_blank");
                 });
             };
         }
