@@ -59,8 +59,8 @@ class ZhHeroHeader extends HTMLElement {
             <div class="zh-step-item"><span class="zh-step-title">3.提供明細報價</span><span class="zh-step-desc">確認需求後提供清楚的報價單，不亂加價。</span></div>
           </div>
           <div class="zh-hero-btn-group">
-            <a href="https://line.me/ti/p/~gooa168" target="_blank" class="zh-hero-btn btn-zh-line">💬 加 LINE 線上估價</a>
-            <a href="tel:0933-560468" class="zh-hero-btn btn-zh-phone">📞 電話諮詢 0933-560468</a>
+            <a href="https://line.me/ti/p/~gooa168" target="_blank" class="zh-hero-btn btn-zh-line"> 加 LINE 線上估價</a>
+            <a href="tel:0933-560468" class="zh-hero-btn btn-zh-phone"> 電話諮詢 0933-560468</a>
           </div>
           <div class="zh-hero-cert-tag">本公司具備 <span>NCC 乙級證照</span> 與豐富送審經驗 ｜ 歡迎建築師、營造廠長期配合</div>
         </div>
