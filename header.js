@@ -52,11 +52,11 @@ class ZhHeroHeader extends HTMLElement {
       <header class="zh-hero-header">
         <div class="zh-hero-content">
           <h1 class="zh-hero-title">正禾資訊｜彰化弱電工程整合</h1>
-          <p class="zh-hero-subtitle">提供案場圖面，即可獲得初步配置建議與精準預算評估。</p>
+          <p class="zh-hero-subtitle">傳送現場照片或平面圖，幫您規劃與報價。</p>
           <div class="zh-step-grid">
-            <div class="zh-step-item"><span class="zh-step-title">1.傳送圖面</span><span class="zh-step-desc">透過 LINE 傳送您的建築或電信圖面。</span></div>
-            <div class="zh-step-item"><span class="zh-step-title">2.專業評估</span><span class="zh-step-desc">正禾資訊提供配置建議與設備清單。</span></div>
-            <div class="zh-step-item"><span class="zh-step-title">3.精準報價</span><span class="zh-step-desc">根據現場需求，提供最透明的預算評估。</span></div>
+            <div class="zh-step-item"><span class="zh-step-title">1.傳送照片或圖面</span><span class="zh-step-desc">用 LINE 傳送現場照片，或是室內平面圖給我們。</span></div>
+            <div class="zh-step-item"><span class="zh-step-title">2.現場與線路規劃</span><span class="zh-step-desc">依照您的需求與空間，討論設備位置和走線方式。</span></div>
+            <div class="zh-step-item"><span class="zh-step-title">3.提供明細報價</span><span class="zh-step-desc">確認需求後提供清楚的報價單，不亂加價。</span></div>
           </div>
           <div class="zh-hero-btn-group">
             <a href="https://line.me/ti/p/~gooa168" target="_blank" class="zh-hero-btn btn-zh-line">💬 加 LINE 線上估價</a>
