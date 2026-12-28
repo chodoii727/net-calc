@@ -51,6 +51,117 @@
             line-height: 1.6;
         }
 
+        /* 🚀 頂部深色流程圖與引流區 (CTA) */
+        .cta-section {
+            max-width: 1200px;
+            margin: 30px auto 40px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        .cta-box {
+            background-color: #1a1d21;
+            border-radius: 24px;
+            padding: 45px 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        .cta-title {
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+        .cta-desc {
+            color: #a0aec0;
+            font-size: 15px;
+            margin: 0 0 30px 0;
+        }
+
+        /* 🧭 監視器安裝 4 步驟橫向流程圖 */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .process-step {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px 18px;
+            transition: all 0.2s ease;
+        }
+        .process-step:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--zh-orange);
+            transform: translateY(-2px);
+        }
+        .step-num {
+            color: var(--zh-orange);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .step-title {
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .step-text {
+            color: #cbd5e1;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .btn-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .btn-cta-action {
+            background-color: var(--zh-success); /* LINE 專屬綠色 */
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-cta-action:hover {
+            background-color: #05a95a;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(6, 193, 103, 0.35);
+        }
+        .btn-cta-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 14px 36px;
+            border: 2px solid #ffffff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-cta-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+        }
+
         /* 🎛️ Apple 風格智慧分類篩選條 */
         .filter-zone {
             max-width: 1200px;
@@ -84,7 +195,7 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
-        /* 📸 純實績影像精緻網格 (改為 4 欄式，最適合展示大量技術照片牆) */
+        /* 📸 純實績影像精緻網格 (4 欄式照片牆) */
         .gallery-grid {
             max-width: 1200px;
             margin: 0 auto 60px auto;
@@ -104,11 +215,6 @@
             cursor: pointer;
             display: block;
         }
-        
-        /* 篩選動畫控制類別 */
-        .gallery-card.hidden {
-            display: none;
-        }
         .gallery-card.fade-in {
             animation: cardFadeIn 0.4s ease forwards;
         }
@@ -116,7 +222,6 @@
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         .gallery-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 12px 25px rgba(0,0,0,0.08);
@@ -124,7 +229,7 @@
         }
         .img-box {
             width: 100%;
-            height: 220px; /* 固定照片牆高度，確保完美對齊 */
+            height: 220px;
             background-color: #eaeeef;
             position: relative;
             overflow: hidden;
@@ -139,70 +244,17 @@
             transform: scale(1.04);
         }
 
-        /* 🚀 頂部動作引導區 (CTA) */
-        .cta-section {
-            max-width: 1200px;
-            margin: 30px auto 40px auto;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-        .cta-box {
-            background-color: #1a1d21;
-            border-radius: 24px;
-            padding: 50px 40px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-        }
-        .cta-title {
-            color: #ffffff;
-            font-size: 24px;
-            font-weight: 800;
-            margin: 0 0 12px 0;
-        }
-        .cta-desc {
-            color: #b4c6ef;
-            font-size: 15px;
-            margin: 0 0 25px 0;
-        }
-        .btn-cta-action {
-            background-color: var(--zh-orange);
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 700;
-            padding: 14px 36px;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.15s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .btn-cta-action:hover {
-            background-color: #e0671d;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(242,122,43,0.3);
-        }
-        /* 🌟 新增的估價按鈕滑鼠懸停特效 */
-        .btn-cta-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.1) !important;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(255,255,255,0.1);
-        }
-        /* 🌟 新增的 LINE 綠色按鈕專屬滑鼠懸停變色特效 */
-        .btn-cta-action[style*="#06C167"]:hover {
-            background-color: #05a95a !important; /* 高級沉穩深綠 */
-            box-shadow: 0 5px 15px rgba(6, 193, 103, 0.35) !important; /* 科技綠微光暈 */
-        }
-
         /* 📱 RWD 手機版完美防護 */
         @media (max-width: 992px) {
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
             .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
         }
         @media (max-width: 768px) {
             .header-title { font-size: 26px; }
+            .cta-box { padding: 35px 20px; }
+            .cta-title { font-size: 22px; }
+            .process-grid { grid-template-columns: 1fr; gap: 12px; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 12px; }
-            .cta-box { padding: 40px 20px; }
-            .cta-title { font-size: 21px; }
         }
     </style>
 </head>
@@ -215,38 +267,59 @@
     <div class="page-header">
         <div class="header-title-zone">
             <h1 class="header-title">監控系統安裝實績案例</h1>
-            <p class="header-subtitle">從現場勘查、佈線、防水盒與高解析攝影機安裝，正禾資訊具備完善的垂直整合能力。</p>
+            <p class="header-subtitle">住家、店面、工廠與室外空地皆可施作，以下為正禾資訊實際完工案例。</p>
         </div>
     </div>
 
-    <!-- 🚀 Hero Zone 頂部高級諮詢引流區 -->
+    <!-- 🚀 升級版：監視器安裝 4 步驟流程圖與雙按鈕引流區 -->
     <div class="cta-section">
         <div class="cta-box">
-            <h2 class="cta-title">讓專業工法，守護您的資產安全</h2>
-            <p class="cta-desc">跨足廠辦、社區與校園的監控系統安裝經驗，正禾為您把關微小細節。</p>
+            <h2 class="cta-title">監視器安裝流程</h2>
+            <p class="cta-desc">先確認環境與走線方式，報價清楚再施工，完工後教到您會操作並享兩年保固。</p>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <span class="step-num">STEP 01</span>
+                    <h3 class="step-title">確認需求與報價</h3>
+                    <p class="step-text">透過 LINE 說明想拍的範圍與支數，或先用線上估價試算，初步確認預算方向。</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">STEP 02</span>
+                    <h3 class="step-title">現場場勘與走線</h3>
+                    <p class="step-text">到現場觀察拍攝角度與死角，確認主機放置處、防水盒與管線走向。</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">STEP 03</span>
+                    <h3 class="step-title">約定時間安裝</h3>
+                    <p class="step-text">依約定時間進場配管佈線、裝設攝影機與整理線材，確實做好防水處理。</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">STEP 04</span>
+                    <h3 class="step-title">教學交接與保固</h3>
+                    <p class="step-text">確認畫面與錄影正常後，現場教學手機遠端觀看與回放，全機提供兩年保固。</p>
+                </div>
+            </div>
             
-            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 25px;">
-                <!-- 🎯 這裡加上了 style 設定，按鈕在維持完美間距、結構下，直接轉為完美的 LINE 專屬綠色 -->
-                <a href="https://line.me/ti/p/~gooa168" target="_blank" class="btn-cta-action" style="background-color: #06C167; color: #ffffff;">立即加LINE諮詢</a>
-                
-                <a href="calc-cctv.html" class="btn-cta-secondary" style="background-color: transparent; color: #ffffff; font-size: 16px; font-weight: 700; padding: 14px 36px; border: 2px solid #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-block;">預算多少？點我馬上算➔</a>
+            <div class="btn-cta-group">
+                <a href="https://line.me/ti/p/~gooa168" target="_blank" class="btn-cta-action">立即加LINE諮詢</a>
+                <a href="calc-cctv.html" class="btn-cta-secondary">預算多少？點我馬上算➔</a>
             </div>
         </div>
     </div>
 
-    <!-- 🎛️ 智慧分類按鈕列（已更新為四大工序類別） -->
+    <!-- 🎛️ 智慧分類按鈕列 -->
     <div class="filter-zone">
-        <button class="filter-btn active" onclick="filterGallery('all')">全部實績</button>
-        <button class="filter-btn" onclick="filterGallery('outdoor')">室外</button>
-        <button class="filter-btn" onclick="filterGallery('indoor')">室內</button>
-        <button class="filter-btn" onclick="filterGallery('pole')">電線桿</button>
-        <button class="filter-btn" onclick="filterGallery('rack')">機櫃</button>
+        <button class="filter-btn active" onclick="filterGallery('all', event)">全部實績</button>
+        <button class="filter-btn" onclick="filterGallery('outdoor', event)">室外</button>
+        <button class="filter-btn" onclick="filterGallery('indoor', event)">室內</button>
+        <button class="filter-btn" onclick="filterGallery('pole', event)">電線桿</button>
+        <button class="filter-btn" onclick="filterGallery('rack', event)">機櫃</button>
     </div>
 
-    <!-- 📸 純照片實績展示大網格 (拿掉了底部註解與文字區域) -->
+    <!-- 📸 純照片實績展示大網格 -->
     <div class="gallery-grid">
 
-        <!-- 範例卡片 1：室外 (outdoor) -->
+        <!-- 室外 (outdoor) -->
         <div class="gallery-card fade-in" data-category="outdoor" onclick="openLightbox('images/cases-cctv/1.jpg')">
             <div class="img-box">
                 <img src="images/cases-cctv/1.jpg" alt="監視器安裝實績" onerror="this.style.opacity='0'">
@@ -343,6 +416,7 @@
             </div>
         </div>
 
+        <!-- 室內 (indoor) -->
         <div class="gallery-card fade-in" data-category="indoor" onclick="openLightbox('images/cases-cctv/IN1.jpg')">
             <div class="img-box">
                 <img src="images/cases-cctv/IN1.jpg" alt="監視器安裝實績" onerror="this.style.opacity='0'">
@@ -379,6 +453,7 @@
             </div>
         </div>
 
+        <!-- 電線桿 (pole) -->
         <div class="gallery-card fade-in" data-category="pole" onclick="openLightbox('images/cases-cctv/P1.jpg')">
             <div class="img-box">
                 <img src="images/cases-cctv/P1.jpg" alt="監視器安裝實績" onerror="this.style.opacity='0'">
@@ -463,6 +538,7 @@
             </div>
         </div>
 
+        <!-- 機櫃 (rack) -->
         <div class="gallery-card fade-in" data-category="rack" onclick="openLightbox('images/cases-cctv/R1.jpg')">
             <div class="img-box">
                 <img src="images/cases-cctv/R1.jpg" alt="監視器安裝實績" onerror="this.style.opacity='0'">
@@ -518,16 +594,20 @@
     }
 
     // 🎛️ 智慧篩選大腦
-    function filterGallery(type) {
+    function filterGallery(type, evt) {
         const btns = document.querySelectorAll('.filter-btn');
         btns.forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
+        if (evt && evt.target) {
+            evt.target.classList.add('active');
+        }
         
         const galleryCards = document.querySelectorAll('.gallery-card');
         galleryCards.forEach(card => {
             const cat = card.getAttribute('data-category');
             if (type === 'all' || cat === type) {
                 card.style.setProperty('display', 'block', 'important');
+                card.classList.remove('fade-in');
+                void card.offsetWidth;
                 card.classList.add('fade-in');
             } else {
                 card.style.setProperty('display', 'none', 'important');
