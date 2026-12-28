@@ -51,7 +51,7 @@ class ZhHeroHeader extends HTMLElement {
 
       <header class="zh-hero-header">
         <div class="zh-hero-content">
-          <h1 class="zh-hero-title">正禾資訊｜彰化弱電工程整合</h1>
+          <h1 class="zh-hero-title">正禾資訊｜彰化弱電工程</h1>
           <p class="zh-hero-subtitle">傳送現場照片或平面圖，幫您規劃與報價。</p>
           <div class="zh-step-grid">
             <div class="zh-step-item"><span class="zh-step-title">1.傳送照片或圖面</span><span class="zh-step-desc">用 LINE 傳送現場照片，或是室內平面圖給我們。</span></div>
