@@ -209,6 +209,20 @@ class ZhNavBar extends HTMLElement {
           <ul class="zh-nav-links" id="zhNavLinks">
             <li><a href="index.html">首頁</a></li>
             
+           <li class="zh-dropdown">
+              <a href="#" class="zh-dropdown-toggle">服務項目</a>
+              <ul class="zh-dropdown-menu">
+                <li><a href="cases-ncc.html">NCC 電信送審</a></li>
+                <li><a href="cases-cctv.html">監控系統</a></li>
+                <li><a href="cases-phone.html">電話總機</a></li>
+                <li><a href="cases-fiber.html">光纖熔接</a></li>                           
+                <li><a href="cases-broadcast.html">廣播系統</a></li>
+                <li><a href="cases-access.html">門禁捲門控制</a></li>
+                <li><a href="cases-office.html">辦公室設備</a></li>
+              </ul>
+            </li>
+
+
             <li class="zh-dropdown">
               <a href="#" class="zh-dropdown-toggle">線上估價</a>
               <ul class="zh-dropdown-menu">
@@ -217,7 +231,7 @@ class ZhNavBar extends HTMLElement {
               </ul>
             </li>
            
- <li class="zh-dropdown">
+            <li class="zh-dropdown">
               <a href="#" class="zh-dropdown-toggle">套餐價格</a>
               <ul class="zh-dropdown-menu">
                 <li><a href="price-cctv.html">監控套餐價格</a></li>
@@ -225,19 +239,7 @@ class ZhNavBar extends HTMLElement {
               </ul>
             </li>
 
-            <li class="zh-dropdown">
-              <a href="#" class="zh-dropdown-toggle">施工實績</a>
-              <ul class="zh-dropdown-menu">
-                <li><a href="cases-ncc.html">NCC 電信送審</a></li>
-                <li><a href="cases-cctv.html">監控系統</a></li>
-                <li><a href="cases-fiber.html">光纖熔接</a></li>               
-                <li><a href="cases-phone.html">電話總機</a></li>
-                <li><a href="cases-broadcast.html">廣播系統</a></li>
-                <li><a href="cases-access.html">門禁捲門控制</a></li>
-                <li><a href="cases-office.html">辦公室設備</a></li>
-              </ul>
-            </li>
-          
+                      
 
             
             <li><a href="about.html">關於我們</a></li>
