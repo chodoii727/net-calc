@@ -19,7 +19,8 @@
             --zh-line: #06C167;         /* LINE 品牌綠 */
         }
 
-        * {
+        /* 修正全局盒模型重置 */
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -680,13 +681,17 @@
             }, 3500);
         }
 
-        // 取得當天日期字串（格式：YYYY/MM/DD）
+        // 取得當天日期字串（格式：YYYY/MM/DD），含防呆處理
         function getTodayDateString() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, "0");
-            const day = String(now.getDate()).padStart(2, "0");
-            return `${year}/${month}/${day}`;
+            try {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, "0");
+                const day = String(now.getDate()).padStart(2, "0");
+                return `${year}/${month}/${day}`;
+            } catch (err) {
+                return "當日試算";
+            }
         }
 
         // 相容 iframe 與各種手機瀏覽器的複製文字函式
@@ -778,7 +783,7 @@
                     }, 600);
                 }).catch(function() {
                     const backupMessage = encodeURIComponent(
-                        "老闆你好，我在官網試算了自選方案：\n" +
+                        "老闆你好，我在官網試算了自選方案（" + today + "）：\n" +
                         "- 主機：" + channels + "路\n" +
                         "- 鏡頭：" + cameras + "支\n" +
                         "- 硬碟：" + hdd + "TB（" + estimatedDays + "天）\n" +
