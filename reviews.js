@@ -143,13 +143,13 @@ class ZhReviews extends HTMLElement {
                 .zh-rv-section {
                     max-width: 1200px;
                     margin: 0 auto;
-                    padding: 50px 20px;
+                    padding: 20px 20px 36px;
                     box-sizing: border-box;
                     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
                 }
                 .zh-rv-header {
                     text-align: center;
-                    margin-bottom: 32px;
+                    margin-bottom: 16px;
                 }
                 .zh-rv-title {
                     font-size: 26px;
@@ -337,7 +337,7 @@ class ZhReviews extends HTMLElement {
 
                 @media (max-width: 768px) {
                     .zh-rv-section {
-                        padding: 36px 14px;
+                        padding: 16px 14px 28px;
                     }
                     .zh-rv-layout {
                         flex-direction: column;
