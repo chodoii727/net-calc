@@ -414,7 +414,6 @@
             transition: all 0.2s ease;
         }
         .faq-item.active {
-            border-left-color: var(--zh-orange);
             border-color: #d1d5db;
             border-left-color: var(--zh-orange);
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
@@ -452,6 +451,16 @@
             font-size: 14.5px;
             color: var(--zh-text-muted);
             line-height: 1.7;
+        }
+        .faq-answer ul {
+            margin: 8px 0 0 0;
+            padding-left: 20px;
+        }
+        .faq-answer li {
+            margin-bottom: 6px;
+        }
+        .faq-answer li:last-child {
+            margin-bottom: 0;
         }
         .faq-item.active .faq-answer {
             display: block;
@@ -909,11 +918,60 @@
 
             <div class="faq-item">
                 <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>監視器主機一般建議放在哪裡比較好？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    建議依照使用環境來決定：
+                    <ul>
+                        <li><strong>住家環境</strong>：通常會放在<strong>客廳電視旁（電視櫃）</strong>，或<strong>弱電箱、書房</strong>等靠近網路數據機與插座的位置，方便直接接上電視觀看畫面，散熱也比較好。</li>
+                        <li><strong>營業場所</strong>：為了避免被誤觸或破壞，通常會建議放在<strong>辦公室、櫃台內側</strong>，或隱蔽在<strong>輕鋼架天花板上方、機櫃</strong>內，兼顧美觀與安全性。</li>
+                        <li><strong>戶外環境（如倉庫、空地、車庫）</strong>：若現場沒有適合的室內空間，我們會為您加裝<strong>鐵製防水箱</strong>，將主機與變壓器完整收納其中，有效防雨水、防塵並避免日曬受損。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>遇到停電復電後，監視器需要手動重開嗎？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <strong>不需要。</strong> 電力恢復後，監視器主機會<strong>自動開機並繼續錄影</strong>，原本儲存的錄影畫面也都會完整保留，不用擔心設定跑掉。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
                     <span>沒有網路（或突然斷網）的時候，監視器還能錄影嗎？</span>
                     <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer">
                     <strong>完全可以！</strong> 監視器的影像是直接錄在主機的「硬碟」裡，並不需要網路才能錄影。網路的功能只有「用手機在外面遠端看即時畫面或回放」；就算家裡斷網，主機還是會 24 小時持續錄影不中斷。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>監視器應該選 200 萬還是 500 萬畫素？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <strong>建議直接安裝 500 萬畫素。</strong> 目前 500 萬已是市場主流且技術成熟，與 200 萬的價差很小，但解析度與放大後的細節清晰度好上許多，一次到位最划算。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>監視器廠牌該如何挑選？海外品牌與台灣製造的差異為何？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    建議依照「<strong>拍攝環境</strong>」與「<strong>資安需求</strong>」來決定：
+                    <ul>
+                        <li><strong>海外主流品牌（如大華 Dahua、海康 Hikvision）</strong>：全球市佔率高、硬體與軟體開發成熟，<strong>影像穩定度高，手機 App 的操作介面與連線速度也相當流暢</strong>，性價比高。如果拍攝的是戶外、店面、騎樓等<strong>一般公共或非高度隱私區域</strong>，並確實<strong>更改高強度的帳號密碼</strong>，其實相當實用且安全。</li>
+                        <li><strong>台灣製造／符合資安認證品牌</strong>：若安裝地點屬於<strong>高度重視資安、私人隱私空間</strong>，或是<strong>政府機關、學校、上市櫃公司</strong>有標案與資安合規需求，就建議選用台灣製造或通過相關資安認證的廠牌。</li>
+                    </ul>
                 </div>
             </div>
 
@@ -939,7 +997,7 @@
 
             <div class="faq-item">
                 <button type="button" class="faq-question" onclick="toggleFaq(this)">
-                    <span>施工會不會把家裡牆壁弄得很亂？線怎麼收？</span>
+                    <span>施工的線路會怎麼整理與保護？</span>
                     <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer">
@@ -949,11 +1007,11 @@
 
             <div class="faq-item">
                 <button type="button" class="faq-question" onclick="toggleFaq(this)">
-                    <span>保固怎麼算？之後有問題找得到人嗎？</span>
+                    <span>保固怎麼算？後續有問題該如何協助處理？</span>
                     <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer">
-                    全機設備與線路皆享 <strong>2 年保固</strong>。我們是彰化在地實體公司（永靖鄉），服務範圍涵蓋<strong>彰化、台中、南投、雲林</strong>；未來若有任何操作疑問或設備異常，直接傳 LINE 或致電，在地師傅就能協助處理，不怕變成孤兒機。
+                    全機設備與線路皆享 <strong>2 年保固</strong>。我們是彰化在地實體公司（永靖鄉），服務範圍涵蓋<strong>彰化、台中、南投、雲林</strong>；未來若有任何操作疑問或設備異常，直接透過 LINE 傳訊或來電聯繫，我們會盡快安排在地師傅協助排查與處理。
                 </div>
             </div>
         </div>
