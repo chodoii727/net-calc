@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正禾資訊 | 監視器自選估價</title>
+    <style>
+        :root {
+            --zh-orange: #f27a2b;
+            --zh-dark: #1e293b;
+            --zh-bg: #f8fafc;
+            --zh-card-bg: #ffffff;
+            --zh-border: #e2e8f0;
+            --zh-muted: #64748b;
+        }
+
+        body {
+            background-color: var(--zh-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--zh-dark);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .calc-wrapper {
+            max-width: 680px;
+            margin: 20px auto;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .header-area {
+            margin-bottom: 20px;
+            border-left: 4px solid var(--zh-orange);
+            padding-left: 12px;
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: var(--zh-muted);
+            margin: 0;
+        }
+
+        /* 核心試算卡片 */
+        .card {
+            background: var(--zh-card-bg);
+            border: 1px solid var(--zh-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .field-group {
+            margin-bottom: 22px;
+        }
+
+        .field-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .field-label {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .field-desc {
+            font-size: 12px;
+            color: var(--zh-muted);
+        }
+
+        /* 主機選取按鈕群 */
+        .channel-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .channel-btn {
+            flex: 1;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--zh-border);
+            background: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--zh-dark);
+            transition: all 0.15s;
+        }
+
+        .channel-btn.active {
+            border-color: var(--zh-orange);
+            background: #fff7ed;
+            color: var(--zh-orange);
+            font-weight: 700;
+        }
+
+        /* 鏡頭計數器 */
+        .stepper-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 6px;
+        }
+
+        .stepper-btn {
+            width: 44px;
+            height: 40px;
+            border: none;
+            background: #ffffff;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--zh-dark);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            cursor: pointer;
+        }
+
+        .stepper-btn:disabled {
+            color: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .stepper-val {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* 硬碟選項卡 */
+        .hdd-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .hdd-btn {
+            border: 1px solid var(--zh-border);
+            border-radius: 8px;
+            padding: 10px 4px;
+            background: #ffffff;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .hdd-btn.active {
+            border-color: var(--zh-orange);
+            background: #fff7ed;
+        }
+
+        .hdd-title {
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .hdd-days {
+            font-size: 11px;
+            color: var(--zh-muted);
+            display: block;
+        }
+
+        .hdd-btn.active .hdd-title {
+            color: var(--zh-orange);
+        }
+
+        .hdd-btn.active .hdd-days {
+            color: #c25e14;
+        }
+
+        /* 總結算面板 */
+        .summary-box {
+            background: #f8fafc;
+            border: 1px dashed var(--zh-border);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 8px;
+            border-top: 1px solid var(--zh-border);
+            margin-top: 12px;
+        }
+
+        .price-label {
+            font-size: 13px;
+            color: var(--zh-muted);
+        }
+
+        .price-amount {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--zh-orange);
+            line-height: 1;
+        }
+
+        /* 動作按鈕 */
+        .btn-line {
+            display: block;
+            width: 100%;
+            background-color: #06C167;
+            color: #ffffff;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 0;
+            border-radius: 8px;
+            text-decoration: none;
+            box-sizing: border-box;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* 規格標配說明卡 */
+        .spec-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .spec-item {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--zh-border);
+            display: flex;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spec-item-title {
+            width: 80px;
+            flex-shrink: 0;
+            font-weight: 700;
+            color: var(--zh-dark);
+        }
+
+        .spec-item-content {
+            color: #475569;
+        }
+
+        .sub-link {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            color: var(--zh-muted);
+            font-size: 13px;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <zh-nav></zh-nav>
+
+    <div class="calc-wrapper">
+        <header class="header-area">
+            <h1 class="header-title">監視器套餐自選估價</h1>
+            <p class="header-sub">選擇鏡頭支數與錄影規格，系統即時計算完工費用</p>
+        </header>
+
+        <!-- 試算主卡片 -->
+        <div class="card">
+            <!-- 鏡頭支數 -->
+            <div class="field-group">
+                <div class="field-header">
+                    <span class="field-label">鏡頭數量</span>
+                    <span class="field-desc" id="wire-info">標配 60 米線路 (每支15米)</span>
+                </div>
+                <div class="stepper-container">
+                    <button type="button" class="stepper-btn" id="btn-cam-minus" onclick="changeCamQty(-1)">-</button>
+                    <span class="stepper-val" id="cam-val">4 支</span>
+                    <button type="button" class="stepper-btn" id="btn-cam-plus" onclick="changeCamQty(1)">+</button>
+                </div>
+            </div>
+
+            <!-- 主機規格（連動自動切換，亦可手動指定） -->
+            <div class="field-group">
+                <div class="field-header">
+                    <span class="field-label">錄影主機</span>
+                    <span class="field-desc">依鏡頭數匹配，亦可直接指定升級</span>
+                </div>
+                <div class="channel-selector">
+                    <button type="button" class="channel-btn" id="ch-btn-4" onclick="setChannels(4)">4 路主機</button>
+                    <button type="button" class="channel-btn" id="ch-btn-8" onclick="setChannels(8)">8 路主機</button>
+                    <button type="button" class="channel-btn" id="ch-btn-16" onclick="setChannels(16)">16 路主機</button>
+                </div>
+            </div>
+
+            <!-- 硬碟規格 -->
+            <div class="field-group">
+                <div class="field-header">
+                    <span class="field-label">儲存硬碟</span>
+                    <span class="field-desc" id="hdd-calc-status">預估錄製天數連動計算中</span>
+                </div>
+                <div class="hdd-group">
+                    <div class="hdd-btn" id="hdd-btn-2" onclick="setHdd(2)">
+                        <span class="hdd-title">2TB</span>
+                        <span class="hdd-days" id="hdd-day-2">約 22 天</span>
+                    </div>
+                    <div class="hdd-btn" id="hdd-btn-4" onclick="setHdd(4)">
+                        <span class="hdd-title">4TB</span>
+                        <span class="hdd-days" id="hdd-day-4">約 45 天</span>
+                    </div>
+                    <div class="hdd-btn" id="hdd-btn-8" onclick="setHdd(8)">
+                        <span class="hdd-title">8TB</span>
+                        <span class="hdd-days" id="hdd-day-8">約 90 天</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 規格清單摘錄 -->
+            <div class="summary-box">
+                <div class="summary-line">
+                    <span>所選配備</span>
+                    <span id="summary-spec-text">4路主機 + 4支鏡頭 + 2TB</span>
+                </div>
+                <div class="summary-line">
+                    <span>標配線長</span>
+                    <span id="summary-wire-text">60 米 (純銅線材)</span>
+                </div>
+                <div class="summary-line">
+                    <span>預估天數</span>
+                    <span id="summary-day-text">約 22 天</span>
+                </div>
+            </div>
+
+            <!-- 完工價格結算 -->
+            <div class="price-section">
+                <div>
+                    <div class="price-label">標準完工預估</div>
+                    <div style="font-size: 11px; color: var(--zh-muted); margin-top: 2px;">含全套工料、防水防護、完工設定</div>
+                </div>
+                <div class="price-amount" id="total-price-text">NT$ 27,500</div>
+            </div>
+
+            <a class="btn-line" id="btn-line-action">加 LINE 傳送估價需求單</a>
+        </div>
+
+        <!-- 施工品質與標配說明卡 -->
+        <div class="card">
+            <div class="field-header" style="margin-bottom: 12px;">
+                <span class="field-label">套餐標準施工配備</span>
+            </div>
+            <ul class="spec-list">
+                <li class="spec-item">
+                    <span class="spec-item-title">鏡頭規格</span>
+                    <span class="spec-item-content">500萬畫素、智慧雙光全彩夜視、全時有聲收錄（焦距 2.8mm / 3.6mm / 6mm 依現場搭配）。</span>
+                </li>
+                <li class="spec-item">
+                    <span class="spec-item-title">主機功能</span>
+                    <span class="spec-item-content">智慧快速搜尋、人形車輛識別、跨線手機推播、斷網自動備援錄影(ANR)、手機 App 遠端查看。</span>
+                </li>
+                <li class="spec-item">
+                    <span class="spec-item-title">線材工法</span>
+                    <span class="spec-item-content">大同原廠網路線 / 越祥純銅複合線，接頭手工銲錫與標配防水盒防護，管線橫平豎直固定。</span>
+                </li>
+                <li class="spec-item">
+                    <span class="spec-item-title">保固售後</span>
+                    <span class="spec-item-content">全機設備與線路 2 年保固。</span>
+                </li>
+            </ul>
+        </div>
+
+        <a href="calc-cctv.html" class="sub-link">需要更換車牌辨識機或計算超額線路？前往進階計算機</a>
+    </div>
+
+    <zh-footer></zh-footer>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+
+    <script>
+        // 核心狀態
+        let currentChannels = 4;
+        let currentCameras = 4;
+        let currentHdd = 2;
+
+        // 價格設定表
+        const PRICE_CHANNELS = { 4: 6000, 8: 8000, 16: 14500 };
+        const PRICE_HDD = { 2: 5500, 4: 7000, 8: 15000 };
+        const PRICE_PER_CAM = 4000;
+
+        document.addEventListener("DOMContentLoaded", function() {
+            render();
+        });
+
+        function changeCamQty(delta) {
+            const nextQty = currentCameras + delta;
+            if (nextQty < 1 || nextQty > 16) return;
+
+            currentCameras = nextQty;
+
+            // 支數超出目前主機路數時自動升級主機
+            if (currentCameras > currentChannels) {
+                if (currentCameras <= 8) currentChannels = 8;
+                else currentChannels = 16;
+            }
+
+            render();
+        }
+
+        function setChannels(ch) {
+            // 如果手動切換的主機路數小於目前鏡頭支數，則將鏡頭支數縮減至主機上限
+            currentChannels = ch;
+            if (currentCameras > currentChannels) {
+                currentCameras = currentChannels;
+            }
+            render();
+        }
+
+        function setHdd(hdd) {
+            currentHdd = hdd;
+            render();
+        }
+
+        function render() {
+            // 1. 鏡頭數 UI
+            document.getElementById("cam-val").textContent = `${currentCameras} 支`;
+            document.getElementById("btn-cam-minus").disabled = (currentCameras <= 1);
+            document.getElementById("btn-cam-plus").disabled = (currentCameras >= 16);
+
+            const freeMeters = currentCameras * 15;
+            document.getElementById("wire-info").textContent = `標配 ${freeMeters} 米線路 (每支15米)`;
+
+            // 2. 主機按鈕 UI
+            [4, 8, 16].forEach(ch => {
+                const btn = document.getElementById(`ch-btn-${ch}`);
+                if (ch === currentChannels) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            // 3. 硬碟按鈕 UI & 各容量天數試算更新
+            [2, 4, 8].forEach(h => {
+                const btn = document.getElementById(`hdd-btn-${h}`);
+                const daySpan = document.getElementById(`hdd-day-${h}`);
+                
+                // 原版公式：(hdd * 1000) / (cameras * 22)
+                const days = Math.floor((h * 1000) / (currentCameras * 22));
+                daySpan.textContent = `約 ${days} 天`;
+
+                if (h === currentHdd) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            const currentEstDays = Math.floor((currentHdd * 1000) / (currentCameras * 22));
+
+            // 4. 價格計算
+            const totalPrice = PRICE_CHANNELS[currentChannels] + (currentCameras * PRICE_PER_CAM) + PRICE_HDD[currentHdd];
+
+            // 5. 總結文字更新
+            document.getElementById("summary-spec-text").textContent = `${currentChannels}路主機 + ${currentCameras}支鏡頭 + ${currentHdd}TB`;
+            document.getElementById("summary-wire-text").textContent = `${freeMeters} 米 (大同/越祥純銅)`;
+            document.getElementById("summary-day-text").textContent = `預估錄製約 ${currentEstDays} 天`;
+            document.getElementById("total-price-text").textContent = `NT$ ${totalPrice.toLocaleString()}`;
+
+            // 6. LINE 需求單文字與按鈕綁定
+            const lineText = `【正禾資訊 ｜ 監控自選需求單】\n` +
+                             `───────────────\n` +
+                             ` 錄影主機：${currentChannels}路高規監控主機\n` +
+                             ` 鏡頭數量：${currentCameras} 支（500萬智慧雙光款）\n` +
+                             ` 儲存硬碟：${currentHdd}TB 監控專用硬碟（預估錄 ${currentEstDays} 天）\n` +
+                             ` 預估線長：${freeMeters} 米 (每支標配15米)\n` +
+                             ` 系統預估總價：NT$ ${totalPrice.toLocaleString()} 元\n` +
+                             `───────────────\n` +
+                             `💡 備註：施工一律內含防水盒防護、壓條等基礎工法保護，全機設備線路享完整 2 年保固。`;
+
+            const btnLine = document.getElementById("btn-line-action");
+            btnLine.onclick = function(e) {
+                e.preventDefault();
+                navigator.clipboard.writeText(lineText).then(() => {
+                    alert("📋 您的自選配備與估價已自動複製！\n開啟 LINE 後直接「貼上」即可傳送給正禾資訊。");
+                    window.open("https://line.me/ti/p/~gooa168", "_blank");
+                }).catch(() => {
+                    const backupUrl = encodeURIComponent(`老闆你好，我在官網試算了自選方案：\n主機：${currentChannels}路\n鏡頭：${currentCameras}支\n硬碟：${currentHdd}TB (${currentEstDays}天)\n總價：NT$${totalPrice.toLocaleString()}`);
+                    window.open(`https://line.me/R/msg/text/?${backupUrl}`, "_blank");
+                });
+            };
+        }
+    </script>
+</body>
+</html>
