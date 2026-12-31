@@ -162,10 +162,136 @@
             box-shadow: 0 5px 15px rgba(255,255,255,0.1);
         }
 
+        /* 🎬 實拍畫質展示區（完全比照 Google 評論的橫向滑動樣式） */
+        .sample-section {
+            max-width: 1200px;
+            margin: 40px auto 30px auto;
+            padding: 0 20px 36px 20px;
+            border-bottom: 1px solid #d1d5db;
+            box-sizing: border-box;
+        }
+        .section-heading {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--zh-dark);
+            margin: 0 0 6px 0;
+            padding-left: 12px;
+            border-left: 4px solid var(--zh-orange);
+        }
+        .section-sub {
+            font-size: 14.5px;
+            color: var(--zh-text-muted);
+            margin: 0 0 24px 16px;
+        }
+        .sample-group {
+            margin-bottom: 28px;
+        }
+        .sample-group:last-child {
+            margin-bottom: 0;
+        }
+        .sample-group-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--zh-dark);
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sample-group-title::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--zh-orange);
+            display: inline-block;
+        }
+        .sample-carousel-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+        }
+        .sample-track {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 8px 4px 14px 4px;
+            width: 100%;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .sample-track::-webkit-scrollbar {
+            display: none;
+        }
+        .sample-card {
+            flex: 0 0 280px;
+            background-color: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sample-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+        .sample-img-box {
+            width: 100%;
+            height: 190px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+        .sample-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* 比照 Google 評論的圓形左右箭頭按鈕 */
+        .sample-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: all 0.15s ease;
+        }
+        .sample-arrow:hover {
+            background: #111111;
+            color: #ffffff;
+            border-color: #111111;
+        }
+        .sample-prev { left: -14px; }
+        .sample-next { right: -14px; }
+
+        .gallery-heading-wrap {
+            max-width: 1200px;
+            margin: 30px auto 12px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
         /* 🎛️ Apple 風格智慧分類篩選條 */
         .filter-zone {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 20px auto 30px auto;
             padding: 0 20px;
             display: flex;
             gap: 12px;
@@ -254,6 +380,9 @@
             .cta-box { padding: 35px 20px; }
             .cta-title { font-size: 22px; }
             .process-grid { grid-template-columns: 1fr; gap: 12px; }
+            .sample-card { flex: 0 0 82%; }
+            .sample-img-box { height: 185px; }
+            .sample-arrow { display: none; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 12px; }
         }
     </style>
@@ -305,6 +434,109 @@
                 <a href="calc-cctv.html" class="btn-cta-secondary">預算多少？點我馬上算➔</a>
             </div>
         </div>
+    </div>
+
+    <!-- 🎬 獨立區塊：監視器實際拍攝畫面展示（兩排橫向滑動） -->
+    <section class="sample-section">
+        <h2 class="section-heading">實際拍攝畫面展示</h2>
+        <p class="section-sub">以下皆為實際安裝案場截取畫面，可左右滑動瀏覽更多，點擊圖片可放大檢視。</p>
+
+        <!-- 第一排：車牌專用機 -->
+        <div class="sample-group">
+            <h3 class="sample-group-title">車牌專用機實拍</h3>
+            <div class="sample-carousel-wrap">
+                <button type="button" class="sample-arrow sample-prev" onclick="scrollSampleTrack('lprTrack', -340)" aria-label="往左滑動">‹</button>
+                <div id="lprTrack" class="sample-track">
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/car-card/1.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/car-card/1.jpg" alt="車牌專用機實拍 1" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/car-card/2.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/car-card/2.jpg" alt="車牌專用機實拍 2" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/car-card/3.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/car-card/3.jpg" alt="車牌專用機實拍 3" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/car-card/4.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/car-card/4.jpg" alt="車牌專用機實拍 4" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/car-card/5.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/car-card/5.jpg" alt="車牌專用機實拍 5" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="sample-arrow sample-next" onclick="scrollSampleTrack('lprTrack', 340)" aria-label="往右滑動">›</button>
+            </div>
+        </div>
+
+        <!-- 第二排：500 萬一般鏡頭 -->
+        <div class="sample-group">
+            <h3 class="sample-group-title">500 萬監視器實拍</h3>
+            <div class="sample-carousel-wrap">
+                <button type="button" class="sample-arrow sample-prev" onclick="scrollSampleTrack('camTrack', -340)" aria-label="往左滑動">‹</button>
+                <div id="camTrack" class="sample-track">
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/1.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/1.jpg" alt="500萬監視器實拍 1" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/2.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/2.jpg" alt="500萬監視器實拍 2" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/3.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/3.jpg" alt="500萬監視器實拍 3" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/4.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/4.jpg" alt="500萬監視器實拍 4" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/5.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/5.jpg" alt="500萬監視器實拍 5" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/6.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/6.jpg" alt="500萬監視器實拍 6" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/7.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/7.jpg" alt="500萬監視器實拍 7" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/8.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/8.jpg" alt="500萬監視器實拍 8" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                    <div class="sample-card" onclick="openLightbox('images/cases-cctv/500cctv/9.jpg')">
+                        <div class="sample-img-box">
+                            <img src="images/cases-cctv/500cctv/9.jpg" alt="500萬監視器實拍 9" onerror="this.style.opacity='0'">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="sample-arrow sample-next" onclick="scrollSampleTrack('camTrack', 340)" aria-label="往右滑動">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 現場施工照片牆標題 -->
+    <div class="gallery-heading-wrap">
+        <h2 class="section-heading">現場施工安裝實績</h2>
     </div>
 
     <!-- 🎛️ 智慧分類按鈕列 -->
@@ -591,6 +823,14 @@
         const lightboxImg = document.getElementById('lightboxImg');
         lightboxImg.style.transform = 'scale(0.95)';
         lightbox.style.display = 'none';
+    }
+
+    // ◀ ▶ 實拍畫面橫向輪播滑動控制
+    function scrollSampleTrack(trackId, offset) {
+        const track = document.getElementById(trackId);
+        if (track) {
+            track.scrollBy({ left: offset, behavior: 'smooth' });
+        }
     }
 
     // 🎛️ 智慧篩選大腦
