@@ -382,6 +382,74 @@
             transform: scale(1.04);
         }
 
+        /* ❓ 常見問題 Q&A（風琴式收合） */
+        .faq-section {
+            max-width: 1200px;
+            margin: 0 auto 70px auto;
+            padding: 36px 20px 0 20px;
+            border-top: 1px solid #d1d5db;
+            box-sizing: border-box;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .faq-item {
+            background-color: var(--zh-card-bg);
+            border: 1px solid var(--zh-border);
+            border-left: 4px solid transparent;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+        }
+        .faq-item.active {
+            border-left-color: var(--zh-orange);
+            border-color: #d1d5db;
+            border-left-color: var(--zh-orange);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--zh-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-family: inherit;
+        }
+        .faq-icon {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--zh-orange);
+            line-height: 1;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 20px 18px 20px;
+            font-size: 14.5px;
+            color: var(--zh-text-muted);
+            line-height: 1.7;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: cardFadeIn 0.25s ease;
+        }
+
         /* 📱 RWD 手機版完美防護 */
         @media (max-width: 992px) {
             .process-grid { grid-template-columns: repeat(2, 1fr); }
@@ -814,6 +882,74 @@
             <button type="button" class="sample-arrow sample-next" onclick="scrollSampleTrack('galleryTrack', 340)" aria-label="往右滑動">›</button>
         </div>
     </div>
+
+    <!-- ❓ 常見問題 Q&A 區塊 -->
+    <section class="faq-section">
+        <h2 class="section-heading">常見問題 Q&amp;A</h2>
+        <p class="section-sub">整理客戶安裝前最常詢問的問題，點擊題目即可展開查看說明。</p>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>家裡還在裝潢、還沒牽網路，可以先安裝監視器嗎？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    可以的！建議在裝潢木工或水電階段就先安排「<strong>預埋管線</strong>」，這樣完工後線路可以完全隱藏、最美觀。我們也能先幫您把主機與攝影機安裝到位，等中華電信網路牽好後，我們再過去協助連線設定手機遠端觀看。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>沒有網路（或突然斷網）的時候，監視器還能錄影嗎？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <strong>完全可以！</strong> 監視器的影像是直接錄在主機的「硬碟」裡，並不需要網路才能錄影。網路的功能只有「用手機在外面遠端看即時畫面或回放」；就算家裡斷網，主機還是會 24 小時持續錄影不中斷。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>一套監視器大概可以錄影保存幾天？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    錄影天數取決於「<strong>鏡頭支數</strong>」與「<strong>硬碟容量</strong>」。以常見的 500 萬畫素規格來說，4 支鏡頭搭配 2TB 硬碟大約可保存 <strong>22 天左右</strong>（8 支搭 4TB 同樣約 22 天）。硬碟滿了會自動覆蓋最舊的畫面，您也可以依需求升級更大容量。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>裝了監視器之後，手機會需要另外付月租費嗎？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <strong>不用！</strong> 正禾安裝的是正規主機式監控系統，影像存在您自己的硬碟裡，並使用原廠提供的免費手機 App 遠端觀看，<strong>完全沒有任何雲端月租費</strong>，一次完工安心使用。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>施工會不會把家裡牆壁弄得很亂？線怎麼收？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    我們施工會優先尋找既有管路或隱蔽路徑；需要走明線的地方，會依現場環境使用「<strong>壓條</strong>」或「<strong>線夾</strong>」整齊固定，戶外接頭也一律做好<strong>防水盒與銲錫防氧化處理</strong>，兼顧美觀與耐用度。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                    <span>保固怎麼算？之後有問題找得到人嗎？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    全機設備與線路皆享 <strong>2 年保固</strong>。我們是彰化在地實體公司（永靖鄉），服務範圍涵蓋<strong>彰化、台中、南投、雲林</strong>；未來若有任何操作疑問或設備異常，直接傳 LINE 或致電，在地師傅就能協助處理。
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <!-- 🎆 手機完美防護版大圖燈箱 -->
@@ -877,6 +1013,20 @@
         const galleryTrack = document.getElementById('galleryTrack');
         if (galleryTrack) {
             galleryTrack.scrollLeft = 0;
+        }
+    }
+
+    // ❓ Q&A 風琴式展開/收合控制
+    function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        if (!item) return;
+        const isActive = item.classList.contains('active');
+        // 點擊新問題時先收合其他題目，保持版面乾淨
+        document.querySelectorAll('.faq-item.active').forEach(el => {
+            el.classList.remove('active');
+        });
+        if (!isActive) {
+            item.classList.add('active');
         }
     }
 </script>
