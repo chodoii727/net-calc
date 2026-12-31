@@ -291,7 +291,7 @@
         /* 🎛️ Apple 風格智慧分類篩選條 */
         .filter-zone {
             max-width: 1200px;
-            margin: 20px auto 30px auto;
+            margin: 20px auto 12px auto;
             padding: 0 20px;
             display: flex;
             gap: 12px;
@@ -321,41 +321,52 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
-        /* 📸 純實績影像精緻網格 (4 欄式照片牆) */
-        .gallery-grid {
+        /* 📸 現場施工實績（改為橫向滑動軌道，比照實拍區與 Google 評論） */
+        .gallery-section {
             max-width: 1200px;
             margin: 0 auto 60px auto;
             padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
             box-sizing: border-box;
         }
+        .gallery-track {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 8px 4px 14px 4px;
+            width: 100%;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .gallery-track::-webkit-scrollbar {
+            display: none;
+        }
         .gallery-card {
+            flex: 0 0 280px;
             background-color: var(--zh-card-bg);
             border: 1px solid var(--zh-border);
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;
             display: block;
         }
         .gallery-card.fade-in {
-            animation: cardFadeIn 0.4s ease forwards;
+            animation: cardFadeIn 0.35s ease forwards;
         }
         @keyframes cardFadeIn {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .gallery-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
             border-color: #cbd5e1;
         }
         .img-box {
             width: 100%;
-            height: 220px;
+            height: 200px;
             background-color: #eaeeef;
             position: relative;
             overflow: hidden;
@@ -364,6 +375,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             transition: transform 0.4s ease;
         }
         .gallery-card:hover .img-box img {
@@ -373,7 +385,6 @@
         /* 📱 RWD 手機版完美防護 */
         @media (max-width: 992px) {
             .process-grid { grid-template-columns: repeat(2, 1fr); }
-            .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
         }
         @media (max-width: 768px) {
             .header-title { font-size: 26px; }
@@ -383,7 +394,8 @@
             .sample-card { flex: 0 0 82%; }
             .sample-img-box { height: 185px; }
             .sample-arrow { display: none; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 12px; }
+            .gallery-card { flex: 0 0 82%; }
+            .img-box { height: 190px; }
         }
     </style>
 </head>
@@ -548,8 +560,11 @@
         <button class="filter-btn" onclick="filterGallery('rack', event)">機櫃</button>
     </div>
 
-    <!-- 📸 純照片實績展示大網格 -->
-    <div class="gallery-grid">
+    <!-- 📸 純照片實績展示（橫向滑動軌道） -->
+    <div class="gallery-section">
+        <div class="sample-carousel-wrap">
+            <button type="button" class="sample-arrow sample-prev" onclick="scrollSampleTrack('galleryTrack', -340)" aria-label="往左滑動">‹</button>
+            <div id="galleryTrack" class="gallery-track">
 
         <!-- 室外 (outdoor) -->
         <div class="gallery-card fade-in" data-category="outdoor" onclick="openLightbox('images/cases-cctv/1.jpg')">
@@ -795,6 +810,9 @@
             </div>
         </div>
 
+            </div>
+            <button type="button" class="sample-arrow sample-next" onclick="scrollSampleTrack('galleryTrack', 340)" aria-label="往右滑動">›</button>
+        </div>
     </div>
 </main>
 
@@ -854,6 +872,12 @@
                 card.classList.remove('fade-in');
             }
         });
+
+        // 切換分類時自動回到軌道最左邊第一張
+        const galleryTrack = document.getElementById('galleryTrack');
+        if (galleryTrack) {
+            galleryTrack.scrollLeft = 0;
+        }
     }
 </script>
 
